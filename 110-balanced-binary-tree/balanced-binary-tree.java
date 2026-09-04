@@ -34,8 +34,8 @@ class Solution {
         }
         int left = maxDepth(root.left);
         int right= maxDepth(root.right);
-        int result=1 + Math.max(left,right);
-        return result;
+    
+        return 1 + Math.max(left,right);
 
        
     }
