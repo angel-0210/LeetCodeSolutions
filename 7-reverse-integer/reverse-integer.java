@@ -8,8 +8,9 @@ class Solution {
             x /= 10;
         }
 
-        if (ans > Integer.MAX_VALUE || ans < Integer.MIN_VALUE)
+        if (ans > Integer.MAX_VALUE || ans < Integer.MIN_VALUE) {
             return 0;
+        }
 
         return (int) ans;
     }
