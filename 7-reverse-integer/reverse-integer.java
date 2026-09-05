@@ -1,31 +1,16 @@
 class Solution {
-
     public int reverse(int x) {
-        return reverseHelper(x, 0);
-    }
+        long ans = 0;
 
-    private int reverseHelper(int x, int rev) {
-
-        // Base case
-        if (x == 0) {
-            return rev;
+        while (x != 0) {
+            int digit = x % 10;
+            ans = ans * 10 + digit;
+            x /= 10;
         }
 
-        int digit = x % 10;
-
-        if (rev > Integer.MAX_VALUE / 10 ||
-            (rev == Integer.MAX_VALUE / 10 && digit > 7)) {
+        if (ans > Integer.MAX_VALUE || ans < Integer.MIN_VALUE)
             return 0;
-        }
 
-        if (rev < Integer.MIN_VALUE / 10 ||
-            (rev == Integer.MIN_VALUE / 10 && digit < -8)) {
-            return 0;
-        }
-
-        rev = rev * 10 + digit;
-
-        return reverseHelper(x / 10, rev);
+        return (int) ans;
     }
 }
-
