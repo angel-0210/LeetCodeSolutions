@@ -1,17 +1,15 @@
 class Solution {
     public int reverse(int x) {
-        long ans = 0;
-
-        while (x != 0) {
+        int reverseno=0;
+        while(x!=0){
             int digit = x % 10;
-            ans = ans * 10 + digit;
-            x /= 10;
-        }
-
-        if (ans > Integer.MAX_VALUE || ans < Integer.MIN_VALUE) {
-            return 0;
-        }
-
-        return (int) ans;
+            x= x/10;
+            if(reverseno > Integer.MAX_VALUE/10 || reverseno < Integer.MIN_VALUE/10) {
+                return 0;
+            }
+            reverseno = reverseno * 10 + digit;
+        
     }
+         return reverseno;
+ }
 }
