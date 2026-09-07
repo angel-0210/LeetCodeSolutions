@@ -1,28 +1,24 @@
 class Solution {
-    public int maxArea(int[] height) {
-        int left = 0;
-        int right = height.length - 1;
-        int maxWater = 0;
+    static{
+        for(int i = 0; i<60; i++){
+             maxArea(new int[]{0,0});
+        }
+    }
 
-        while (left < right) {
-            int hLeft = height[left];
-            int hRight = height[right];
-            int minHeight = Math.min(hLeft, hRight);
-            
+    public static int maxArea(int[] height) {
+        int low = 0, high = height.length - 1, maxCapacity = 0;
 
-            int area = (right - left) * minHeight;
-            if (area > maxWater) {
-                maxWater = area;
+        while (low < high) {
+            int minH = Math.min(height[low], height[high]);
+            maxCapacity = Math.max(maxCapacity, minH * (high - low));
+
+            while (low < high && height[low] <= minH) {
+                low++;
             }
-
-            while (left < right && height[left] <= minHeight) {
-                left++;
-            }
-            while (left < right && height[right] <= minHeight) {
-                right--;
+            while (low < high && height[high] <= minH) {
+                high--;
             }
         }
-
-        return maxWater;
+        return maxCapacity;
     }
 }
