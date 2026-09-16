@@ -1,20 +1,24 @@
 class Solution {
-    static final int MOD = 1000000007;
+
+    private static final long MOD = 1000000007L;
+
+    private long quickPow(long a, long e) {
+        long result = 1;
+        while (e > 0) {
+            if ((e & 1) != 0) result = (result * a) % MOD;
+            a = (a * a) % MOD;
+            e >>= 1;
+        }
+        return result;
+    }
 
     public int numberOfSets(int n, int k) {
-        int total = n + k - 1;
-        int choose = 2 * k;
-
-        long[][] dp = new long[total + 1][choose + 1];
-
-        for (int i = 0; i <= total; i++) {
-            dp[i][0] = 1;
-
-            for (int j = 1; j <= Math.min(i, choose); j++) {
-                dp[i][j] = (dp[i - 1][j - 1] + dp[i - 1][j]) % MOD;
-            }
+        int m = 2 * k;
+        long numerator = 1, denominator = 1;
+        for (int i = 1; i <= m; i++) {
+            numerator = (numerator * (n + k - i)) % MOD;
+            denominator = (denominator * i) % MOD;
         }
-
-        return (int) dp[total][choose];
+        return (int) ((numerator * quickPow(denominator, MOD - 2)) % MOD);
     }
 }
